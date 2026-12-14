@@ -1,1 +1,1 @@
-Status: written on main branch
+Status: written on day-01 and main branches
