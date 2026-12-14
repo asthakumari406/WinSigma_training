@@ -6,7 +6,7 @@ Author: Astha Kumari
 
 | Day | Topic | Branch | PR | Status |
 |-----|-------|--------|----|--------|
-| 1 | Git & GitHub | day-01 | - | In progress |
+| 1 | Git & GitHub | day-01 | #2 | Completed |
 ## Day 1 Practice
 
 - Created a GitHub repository and feature branch.
