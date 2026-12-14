@@ -1,1 +1,1 @@
-# WinSigma_training
+# WinSigma Training Program
