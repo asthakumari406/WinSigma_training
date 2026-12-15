@@ -7,7 +7,7 @@ Author: Astha Kumari
 | Day | Topic             | Branch | PR | Status     |
 |-----|-------------------|--------|----|------------|
 | 1   | Git & GitHub      | day-01 | #2 | Completed  |
-| 2   | Java 21 and Maven | day-02 | -  | Inprogress |
+| 2   | Java 21 and Maven | day-02 | -  | Completed |
 
 ## Day 1 Practice
 - Created a GitHub repository and feature branch.
@@ -19,15 +19,9 @@ Author: Astha Kumari
 
 ## Day 2 Practice – Java 21 and Maven
 -Created a Maven project using Java 21.
-
 -Created a Customer and Transaction class/record.
-
 -Practised OOP, collections, generics, streams and Optional.
-
 -Implemented customer registration, balance checking, deposits and withdrawals.
-
 -Implemented customer-wise transaction history.
-
 -Wrote unit tests using JUnit 5.
-
 -Ran Maven tests and built the project.
