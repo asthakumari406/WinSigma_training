@@ -7,7 +7,7 @@ Author: Astha Kumari
 | Day | Topic             | Branch | PR | Status     |
 |-----|-------------------|--------|----|------------|
 | 1   | Git & GitHub      | day-01 | #2 | Completed  |
-| 2   | Java 21 and Maven | day-02 | -  | Inprogress |
+| 2   | Java 21 and Maven | day-02 | -  | Completed |
 
 ## Day 1 Practice
 - Created a GitHub repository and feature branch.
