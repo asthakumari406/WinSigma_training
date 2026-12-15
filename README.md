@@ -11,15 +11,23 @@ Author: Astha Kumari
 
 ## Day 1 Practice
 - Created a GitHub repository and feature branch.
+
 - Practised staging, committing, and pushing changes.
+
 - Created and resolved a merge conflict.
 - Verified commit history using git log.
 
 ## Day 2 Practice – Java 21 and Maven
 -Created a Maven project using Java 21.
+
 -Created a Customer and Transaction class/record.
+
 -Practised OOP, collections, generics, streams and Optional.
+
 -Implemented customer registration, balance checking, deposits and withdrawals.
+
 -Implemented customer-wise transaction history.
+
 -Wrote unit tests using JUnit 5.
+
 -Ran Maven tests and built the project.
