@@ -3,8 +3,10 @@ package com.example.customer_api.service;
 
 import com.example.customer_api.dto.CustomerRequest;
 import com.example.customer_api.dto.CustomerResponse;
+import com.example.customer_api.exception.ResourceNotFoundException;
 import com.example.customer_api.model.Customer;
 import com.example.customer_api.repository.CustomerRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,7 +35,8 @@ public class CustomerService {
         Customer customer = customerRepository.findById(id);
 
         if (customer == null) {
-            return null;
+            throw new ResourceNotFoundException(
+                    "Customer not found with id: " + id);
         }
 
         return new CustomerResponse(
@@ -60,7 +63,8 @@ public class CustomerService {
         Customer existingCustomer = customerRepository.findById(id);
 
         if (existingCustomer == null) {
-            return null;
+            throw new ResourceNotFoundException(
+                    "Customer not found with id: " + id);
         }
 
         existingCustomer.setName(request.getName());
@@ -76,10 +80,44 @@ public class CustomerService {
         Customer customer = customerRepository.findById(id);
 
         if (customer == null) {
-            return false;
+            throw new ResourceNotFoundException(
+                    "Customer not found with id: " + id);
         }
 
         customerRepository.delete(customer);
         return true;
     }
+    // Search customers by name or email
+public List<CustomerResponse> searchCustomers(String keyword) {
+
+    return customerRepository.search(keyword)
+            .stream()
+            .map(customer -> new CustomerResponse(
+                    customer.getId(),
+                    customer.getName(),
+                    customer.getEmail()))
+            .collect(Collectors.toList());
+}
+
+// Get customers with pagination
+public List<CustomerResponse> getCustomersPage(int page, int size) {
+
+    if (page < 0) {
+        throw new IllegalArgumentException(
+                "Page number cannot be negative");
+    }
+
+    if (size <= 0) {
+        throw new IllegalArgumentException(
+                "Page size must be greater than zero");
+    }
+
+    return customerRepository.findPage(page, size)
+            .stream()
+            .map(customer -> new CustomerResponse(
+                    customer.getId(),
+                    customer.getName(),
+                    customer.getEmail()))
+            .collect(Collectors.toList());
+}
 }
