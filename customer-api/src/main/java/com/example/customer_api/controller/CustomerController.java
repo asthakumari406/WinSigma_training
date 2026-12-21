@@ -1,6 +1,7 @@
-
 package com.example.customer_api.controller;
+
 import jakarta.validation.Valid;
+import com.example.customer_api.dto.ApiResponse;
 import com.example.customer_api.dto.CustomerRequest;
 import com.example.customer_api.dto.CustomerResponse;
 import com.example.customer_api.service.CustomerService;
@@ -22,61 +23,78 @@ public class CustomerController {
 
     // GET: Get all customers
     @GetMapping
-    public ResponseEntity<List<CustomerResponse>> getAllCustomers() {
-        return ResponseEntity.ok(customerService.getAllCustomers());
+    public ResponseEntity<ApiResponse<List<CustomerResponse>>> getAllCustomers() {
+
+        List<CustomerResponse> customers = customerService.getAllCustomers();
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Customers retrieved successfully", customers));
     }
 
     // GET: Get customer by ID
     @GetMapping("/{id}")
-    public ResponseEntity<CustomerResponse> getCustomerById(
+    public ResponseEntity<ApiResponse<CustomerResponse>> getCustomerById(
             @PathVariable Long id) {
 
         CustomerResponse customer = customerService.getCustomerById(id);
 
-        if (customer == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(customer);
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Customer retrieved successfully", customer));
     }
 
     // POST: Create customer
     @PostMapping
-public ResponseEntity<CustomerResponse> createCustomer(
-        @Valid @RequestBody CustomerRequest request) {
+    public ResponseEntity<ApiResponse<CustomerResponse>> createCustomer(
+            @Valid @RequestBody CustomerRequest request) {
 
-        CustomerResponse createdCustomer =
-                customerService.createCustomer(request);
+        CustomerResponse createdCustomer = customerService.createCustomer(request);
 
-        return ResponseEntity.ok(createdCustomer);
+        return ResponseEntity.status(201).body(
+                new ApiResponse<>(true, "Customer created successfully", createdCustomer));
     }
 
     // PUT: Update customer
     @PutMapping("/{id}")
-public ResponseEntity<CustomerResponse> updateCustomer(
-        @PathVariable Long id,
-        @Valid @RequestBody CustomerRequest request) {
+    public ResponseEntity<ApiResponse<CustomerResponse>> updateCustomer(
+            @PathVariable Long id,
+            @Valid @RequestBody CustomerRequest request) {
 
-        CustomerResponse updatedCustomer =
-                customerService.updateCustomer(id, request);
+        CustomerResponse updatedCustomer = customerService.updateCustomer(id, request);
 
-        if (updatedCustomer == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(updatedCustomer);
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Customer updated successfully", updatedCustomer));
     }
 
     // DELETE: Delete customer
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCustomer(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteCustomer(@PathVariable Long id) {
 
-        boolean deleted = customerService.deleteCustomerById(id);
+        customerService.deleteCustomerById(id);
 
-        if (!deleted) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Customer deleted successfully", null));
+    }
 
-        return ResponseEntity.noContent().build();
+    // GET: Search customers by name or email
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<List<CustomerResponse>>> searchCustomers(
+            @RequestParam String keyword) {
+
+        List<CustomerResponse> customers = customerService.searchCustomers(keyword);
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Search completed successfully", customers));
+    }
+
+    // GET: Get customers with pagination
+    @GetMapping("/page")
+    public ResponseEntity<ApiResponse<List<CustomerResponse>>> getCustomersPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+
+        List<CustomerResponse> customers = customerService.getCustomersPage(page, size);
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, "Customers retrieved successfully", customers));
     }
 }

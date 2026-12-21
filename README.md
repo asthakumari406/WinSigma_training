@@ -4,11 +4,13 @@ Backend Engineering 6-Week Self-Learning Program (Java 21, Spring Boot, PostgreS
 
 Author: Astha Kumari
 
-| Day | Topic             | Branch | PR | Status     |
-|-----|-------------------|--------|----|------------|
-| 1   | Git & GitHub      | day-01 | #2 | Completed  |
-| 2   | Java 21 and Maven | day-02 | -  | Completed  |
-| 3   | Spring Core and REST API | day-03 | - | Completed |
+| Day | Topic | Branch | PR | Status |
+|-----|-------|--------|----|--------|
+| 1 | Git & GitHub | day-01 | #2 | Completed |
+| 2 | Java 21 and Maven | day-02 | - | Completed |
+| 3 | Spring Core and REST API | day-03 | - | Completed |
+| 4 | REST Design and Validation | day-04 | - | Completed |
+
 
 ## Day 1 Practice
 - Created a GitHub repository and feature branch.
@@ -54,3 +56,25 @@ Integrated Swagger UI and OpenAPI for API documentation.
 Tested GET, POST, PUT and DELETE endpoints using Swagger UI.
 
 Verified API responses and validation errors.
+
+## Day 4 Practice - REST Design and Validation
+
+Implemented Bean Validation using @Valid, @NotBlank and @Email.
+
+Implemented global exception handling using @RestControllerAdvice.
+
+Created custom ResourceNotFoundException for missing customers.
+
+Standardized API success and error response structures.
+
+Implemented customer search by name and email.
+
+Implemented pagination with deterministic sorting.
+
+Tested HTTP status codes and negative scenarios.
+
+Created and exported a Postman collection for API testing.
+
+Wrote automated service tests using Mockito and JUnit.
+
+Verified all 6 automated tests passed successfully.
