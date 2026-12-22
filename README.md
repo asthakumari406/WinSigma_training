@@ -10,6 +10,7 @@ Author: Astha Kumari
 | 2 | Java 21 and Maven | day-02 | - | Completed |
 | 3 | Spring Core and REST API | day-03 | - | Completed |
 | 4 | REST Design and Validation | day-04 | - | Completed |
+| 5 | JUnit, Mockito | day-05 | - | Completed |
 
 
 ## Day 1 Practice
@@ -78,3 +79,16 @@ Created and exported a Postman collection for API testing.
 Wrote automated service tests using Mockito and JUnit.
 
 Verified all 6 automated tests passed successfully.
+
+# Day 05 – JUnit, Mockito and Week 1 Practical
+
+## Work Completed
+- Added JUnit tests for CustomerService.
+- Added Mockito-based unit testing.
+- Added CustomerController integration tests.
+- Verified test execution and Maven build.
+
+## Verification
+- CustomerServiceTests: 16 tests
+- CustomerControllerIntegrationTests: 10 tests
+- Total reported tests: 27 passed
